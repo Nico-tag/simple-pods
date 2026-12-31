@@ -1,0 +1,690 @@
+# 0.5.1 on the laptop, from the laptop's log of 0.5.1 (line 1110 on): milliseconds since its start,
+# and what happened. left/right: the bytes that bud said when they changed, and dBm. usage: sound on the pair,
+# its microphone, a program that listens and speaks. did: what 0.5.1 did then.
+40 sound Disconnected
+50 plays off
+170 right 0b aa 8f 11 00 04 -53
+190 usage false false true
+165640 right 02 fa 8f 11 00 04 -69
+186890 right 02 fa 8f 11 00 00 -71
+191040 right 02 fa 8f 11 00 04 -60
+205640 right 0b aa 8f 11 00 00 -63
+207190 right 0b aa 8f 11 00 04 -67
+290160 right 0b aa 8f 11 00 05 -63
+290630 right 0b aa 8f 11 00 04 -70
+615900 did ConnectAudio
+615900 click connect
+616010 link up
+617020 sound Connected
+617120 usage false false false
+618140 usage true false true
+618790 right 0b aa 8f 11 00 05 -62
+619160 usage false false true
+622200 usage true false true
+625240 usage false false true
+645250 did HandBack
+645290 did DropLink
+645290 sound Disconnected
+645400 link down
+645490 usage false false false
+646230 right 0b aa 8f 11 00 00 -63
+646500 usage false false true
+646600 did ConnectAudio
+646720 link up
+647320 right 0b aa 8f 11 00 04 -62
+647530 usage false false false
+647580 sound Connected
+648550 usage false false true
+649080 right 0b aa 8f 11 00 05 -62
+667600 did HandBack
+667640 did DropLink
+667640 sound Disconnected
+667730 link down
+667810 usage false false false
+667900 right 02 fa 8f 11 00 00 -61
+668820 usage false false true
+668850 did ConnectAudio
+669500 link up
+670100 sound Connected
+670170 right 02 fa 8f 11 00 04 -69
+671230 right 0b aa 8f 11 00 04 -66
+672870 right 0b aa 8f 11 00 05 -66
+690110 did HandBack
+690160 did DropLink
+690160 sound Disconnected
+690250 link down
+691020 right 02 fa 8f 11 00 00 -59
+691510 right 02 fa 8f 11 00 04 -54
+693510 right 0b aa 8f 11 00 04 -60
+869230 usage false false false
+874580 did ConnectAudio
+874580 click connect
+874770 link up
+875680 sound Connected
+877460 right 0b aa 8f 11 00 05 -64
+880290 right 0b aa 8f 11 00 04 -64
+895700 did HandBack
+895770 did DropLink
+895770 sound Disconnected
+895850 link down
+895880 plays on
+895880 did PauseHere
+895880 did ConnectAudio
+896920 right 0b aa 8f 11 00 00 -62
+898380 did WarmLink
+898530 link up
+898930 plays off
+899770 right 0b aa 8f 11 00 04 -61
+899890 did ShowPopup
+900030 did ConnectAudio
+901910 link down
+902010 right 0b aa 8f 11 00 00 -70
+902530 did ConnectAudio
+905050 did WarmLink
+905150 link up
+905460 right 0b aa 8f 11 00 04 -64
+906360 sound Connected
+908170 did HidePopup
+908550 right 0b aa 8f 11 00 05 -73
+910100 plays on
+910870 usage true false false
+986700 plays off
+987030 usage false false false
+997400 right 0b aa 8f 11 00 04 -66
+1007050 did HandBack
+1007180 link down
+1007230 did DropLink
+1007240 sound Disconnected
+1007260 right 0b aa 8f 11 00 00 -70
+1009390 right 0b aa 8f 11 00 04 -69
+1023040 right 0b aa 8f 11 00 05 -61
+1028870 right 0b aa 8f 11 00 04 -67
+1036580 right 0b aa 8f 11 00 05 -64
+1037920 right 0b aa 8f 11 00 04 -64
+1056020 usage false false true
+1058770 did ConnectAudio
+1058870 link up
+1059780 sound Connected
+1063860 right 0b aa 8f 11 00 05 -64
+1079790 did HandBack
+1079920 link down
+1079960 did DropLink
+1079960 sound Disconnected
+1080830 right 02 fa 8f 11 00 00 -61
+1081910 right 02 fa 8f 11 00 04 -65
+1082980 right 0b fa 8f 11 00 04 -64
+1083470 usage false false false
+1083810 right 0b aa 8f 11 00 04 -59
+1106780 usage false false true
+1106780 did ConnectAudio
+1107040 link up
+1107800 usage false false false
+1107940 sound Connected
+1127950 did HandBack
+1128110 link down
+1128110 did DropLink
+1128110 sound Disconnected
+1128180 right 0b aa 8f 11 00 00 -72
+1133780 right 0b aa 8f 11 00 04 -64
+1150570 usage false false true
+1150570 did ConnectAudio
+1151310 link up
+1152080 sound Connected
+1155040 right 0b aa 8f 11 00 05 -57
+1172080 did HandBack
+1172130 did DropLink
+1172130 sound Disconnected
+1172220 link down
+1173780 right 02 fa 8f 11 00 00 -61
+1175560 right 0b aa 8f 11 00 04 -65
+1353120 right 0b aa 8f 11 00 07 -63
+1356380 usage false false false
+1360360 right 0b aa 8f 11 00 06 -67
+1363780 right 0b aa 8f 11 00 07 -58
+1365340 right 0b aa 8f 11 00 04 -60
+1391100 did ConnectAudio
+1391100 click connect
+1391200 link up
+1392340 sound Connected
+1394020 plays on
+1394990 usage true false false
+1395230 right 0b aa 8f 11 00 05 -60
+1434610 plays off
+1435590 usage false false false
+1445440 right 0b aa 8f 11 00 04 -62
+1455610 did HandBack
+1455690 did DropLink
+1455690 sound Disconnected
+1455750 link down
+1455880 right 0b aa 8f 11 00 00 -57
+1473800 right 0b aa 8f 11 00 04 -61
+1488860 right 0b aa 8f 11 00 05 -69
+1491450 right 0b aa 8f 11 00 04 -69
+1499780 right 0b aa 8f 11 00 05 -63
+1501680 right 0b aa 8f 11 00 04 -64
+1549630 plays on
+1549630 did PauseHere
+1549630 did ConnectAudio
+1549660 plays off
+1549680 link up
+1550590 did ResumeMedia
+1550590 sound Connected
+1550610 plays on
+1552290 usage true false false
+1552820 right 0b aa 8f 11 00 05 -59
+1569520 usage false false false
+1570540 usage true false false
+1575140 plays off
+1575620 usage false false false
+1585820 right 0b aa 8f 11 00 04 -57
+1595620 did HandBack
+1595660 did DropLink
+1595660 sound Disconnected
+1595770 link down
+1595900 right 0b aa 8f 11 00 00 -64
+1599590 right 0b aa 8f 11 00 04 -74
+1600890 right 0b aa 8f 11 00 05 -64
+1606940 right 0b aa 8f 11 00 04 -63
+1636570 usage false false true
+1636570 did ConnectAudio
+1636720 link up
+1637600 sound Connected
+1637980 usage false false false
+1639010 usage false false true
+1644650 right 0b aa 8f 11 00 05 -73
+1657600 did HandBack
+1657660 did DropLink
+1657660 sound Disconnected
+1657740 link down
+1659050 right 02 fa 8f 11 00 00 -53
+1661070 right 0b fa 8f 11 00 04 -58
+1662730 right 0b aa 8f 11 00 04 -61
+1725990 right 0b 9a 8f 11 00 04 -58
+1847840 usage false false false
+1849560 plays on
+1849560 did PauseHere
+1849560 did ConnectAudio
+1849590 plays off
+1849740 link up
+1850510 did ResumeMedia
+1850510 sound Connected
+1850540 plays on
+1850940 usage true false false
+1852730 right 0b 9a 8f 11 00 05 -61
+1860310 plays off
+1861060 usage false false false
+1870970 right 0b 9a 8f 11 00 04 -66
+1879100 plays on
+1879120 plays off
+1899130 did HandBack
+1899270 link down
+1899290 did DropLink
+1899290 sound Disconnected
+1900520 right 0b 9a 8f 11 00 00 -66
+1901600 right 0b 9a 8f 11 00 04 -65
+1906810 right 0b 9a 8f 11 00 05 -61
+1910730 right 0b 9a 8f 11 00 04 -61
+1913040 usage false false true
+1913040 did ConnectAudio
+1913880 link up
+1914810 sound Connected
+1916990 right 0b 9a 8f 11 00 05 -63
+1934810 did HandBack
+1934840 did DropLink
+1934840 sound Disconnected
+1934940 link down
+1936480 right 02 fa 8f 11 00 04 -64
+1938960 right 0b 9a 8f 11 00 04 -65
+2083200 plays on
+2083200 did PauseHere
+2083200 did ConnectAudio
+2083970 link up
+2084840 did ResumeMedia
+2084840 sound Connected
+2085310 right 0b 9a 8f 11 00 05 -69
+2085470 usage true false true
+2090600 plays off
+2091580 usage false false true
+2111580 did HandBack
+2111750 link down
+2111790 did DropLink
+2111790 sound Disconnected
+2111900 usage false false false
+2111990 right 0b 9a 8f 11 00 00 -67
+2112930 usage false false true
+2113640 did ConnectAudio
+2113640 right 0b 9a 8f 11 00 04 -64
+2113870 link up
+2114710 sound Connected
+2117540 right 0b 9a 8f 11 00 05 -64
+2131260 usage false false false
+2134720 did HandBack
+2134860 link down
+2134870 did DropLink
+2134870 sound Disconnected
+2135000 right 0b 9a 8f 11 00 00 -70
+2146470 plays on
+2147240 did PauseHere
+2147240 did ConnectAudio
+2147260 plays off
+2147350 link up
+2147960 did ResumeMedia
+2147960 sound Connected
+2148000 plays on
+2148450 right 0b 9a 8f 11 00 04 -68
+2148470 usage true false false
+2151030 right 0b 9a 8f 11 00 05 -59
+2154400 plays off
+2154570 usage false false false
+2166180 right 0b 9a 8f 11 00 04 -65
+2174570 did HandBack
+2174720 link down
+2174840 right 0b 9a 8f 11 00 00 -63
+2174840 did DropLink
+2174840 sound Disconnected
+2183530 right 0b 9a 8f 11 00 04 -68
+2184240 right 0b 9a 8f 11 00 05 -69
+2198360 right 0b 9a 8f 11 00 04 -77
+2203380 usage false false true
+2203380 did ConnectAudio
+2204700 link up
+2205740 sound Connected
+2207150 right 0b 9a 8f 11 00 05 -61
+2225750 did HandBack
+2225830 did DropLink
+2225830 sound Disconnected
+2225910 link down
+2226380 right 0b 9a 8f 11 00 00 -71
+2230310 right 0b 9a 8f 11 00 04 -68
+2290940 right 0b 99 8f 11 00 04 -87
+2309810 usage false false false
+2313100 plays on
+2313100 did PauseHere
+2313100 did ConnectAudio
+2313120 plays off
+2314410 link up
+2315360 did ResumeMedia
+2315360 sound Connected
+2315390 plays on
+2315930 usage true false false
+2318110 right 0b 99 8f 11 00 05 -62
+2326620 did PauseMedia
+2326620 right 03 99 8f 11 00 05 -58
+2326640 plays off
+2327120 usage false false false
+2337300 did ResumeMedia
+2337300 right 0b 99 8f 11 00 04 -62
+2337320 plays on
+2338320 usage true false false
+2338470 right 0b 99 8f 11 00 05 -68
+2352920 did PauseMedia
+2352920 right 09 99 8f 11 00 05 -40
+2352950 plays off
+2353530 usage false false false
+2362070 did ResumeMedia
+2362070 right 0b 99 8f 11 00 05 -67
+2362080 plays on
+2362680 usage true false false
+2366510 plays off
+2366740 usage false false false
+2369780 usage false false true
+2385020 usage false false false
+2386760 did HandBack
+2386790 did DropLink
+2386790 sound Disconnected
+2386890 link down
+2388260 right 02 f9 8f 11 00 00 -72
+2389080 right 02 f9 8f 11 00 04 -60
+2390040 right 0b f9 8f 11 00 04 -70
+2390640 plays on
+2390650 did PauseHere
+2390650 did ConnectAudio
+2390670 plays off
+2391040 link up
+2391470 right 0b 99 8f 11 00 0c -67
+2391570 right 0b 99 8f 11 00 04 -61
+2392360 did ResumeMedia
+2392360 sound Connected
+2392390 plays on
+2393120 usage true false false
+2394540 right 0b 99 8f 11 00 05 -68
+2425640 usage false false false
+2426660 usage true false false
+2448800 plays off
+2448960 usage false false false
+2450640 plays on
+2450980 usage true false false
+2456530 did PauseMedia
+2456530 right 03 99 8f 11 00 05 -57
+2456550 plays off
+2457090 usage false false false
+2467780 did ResumeMedia
+2467780 right 0b 99 8f 11 00 04 -66
+2467800 plays on
+2468250 usage true false false
+2468610 right 0b 99 8f 11 00 05 -57
+2516700 did PauseMedia
+2516700 right 03 99 8f 11 00 05 -63
+2516730 plays off
+2516980 usage false false false
+2529980 did ResumeMedia
+2529980 right 0b 99 8f 11 00 04 -66
+2530000 plays on
+2530180 usage true false false
+2531030 right 0b 99 8f 11 00 05 -66
+2574130 did PauseMedia
+2574130 right 09 99 8f 11 00 05 -53
+2574150 plays off
+2574900 usage false false false
+2578750 did ResumeMedia
+2578750 right 0b 99 8f 11 00 05 -46
+2578780 plays on
+2578970 usage true false false
+2579990 usage false false false
+2581010 usage true false false
+2582410 did PauseMedia
+2582410 right 09 99 8f 11 00 05 -54
+2582440 plays off
+2583020 usage false false false
+2585250 did ResumeMedia
+2585260 right 0b 99 8f 11 00 05 -54
+2585280 plays on
+2586070 usage true false false
+2587020 plays off
+2588090 usage false false false
+2591120 usage false false true
+2608090 did HandBack
+2608130 did DropLink
+2608140 sound Disconnected
+2608220 link down
+2608350 usage false false false
+2609370 usage false false true
+2612030 did ConnectAudio
+2612030 right 0b 99 8f 11 00 00 -60
+2612140 link up
+2612890 sound Connected
+2613000 right 0b 99 8f 11 00 04 -63
+2615810 right 0b 99 8f 11 00 05 -64
+2632900 did HandBack
+2632930 did DropLink
+2632930 sound Disconnected
+2633030 link down
+2633150 right 0b 99 8f 11 00 00 -63
+2633260 right 02 f9 8f 11 00 00 -62
+2635160 right 02 f9 8f 11 00 04 -76
+2637170 right 0b 99 8f 11 00 04 -61
+2693490 usage false false false
+2700540 right 0b 99 8f 11 00 05 -61
+2707430 right 09 99 8f 11 00 04 -53
+2708620 left 23 99 8f 11 00 04 -65
+2709350 left 2b 99 8f 11 00 05 -62
+2711460 left 29 99 8f 11 00 04 -71
+2713250 right 03 99 8f 11 00 04 -66
+2715040 right 0b 99 8f 11 00 05 -55
+2716340 right 0b 99 8f 11 00 04 -63
+2725980 usage false false true
+2725980 did ConnectAudio
+2726410 link up
+2726660 right 0b 99 8f 11 00 0c -58
+2726920 right 0b 99 8f 11 00 04 -68
+2727530 sound Connected
+2729270 right 0b 99 8f 11 00 05 -63
+2734100 usage true false false
+2735120 usage false false false
+2738220 did HandBack
+2738220 click disconnect
+2738260 did DropLink
+2738260 sound Disconnected
+2738360 link down
+2740140 right 02 f9 8f 11 00 04 -65
+2741700 right 0b 99 8f 11 00 04 -68
+2753370 usage false false true
+2753370 did ConnectAudio
+2753480 link up
+2754220 sound Connected
+2754570 usage false false false
+2755590 usage false false true
+2756270 right 0b 99 8f 11 00 05 -67
+2757630 usage false false false
+2762910 right 0b 99 8f 11 00 04 -55
+2774180 plays on
+2774510 plays off
+2774660 plays on
+2774870 usage true false false
+2775350 right 0b 99 8f 11 00 05 -68
+2867780 plays off
+2867830 plays on
+2992930 plays off
+2992970 plays on
+3038160 plays off
+3038190 plays on
+3069280 plays off
+3069310 plays on
+3187470 plays off
+3187500 plays on
+3249020 plays off
+3249060 plays on
+3342830 plays off
+3342850 plays on
+3344950 plays off
+3344980 plays on
+3419370 plays off
+3419410 plays on
+3421520 plays off
+3421570 plays on
+3424290 plays off
+3424670 usage false false false
+3426040 right 0b 99 8f 11 00 04 -70
+3444680 did HandBack
+3444820 link down
+3444960 did DropLink
+3444960 sound Disconnected
+3445140 right 0b 99 8f 11 00 00 -84
+3448700 right 0b 99 8f 11 00 04 -63
+3454650 did ConnectAudio
+3454650 click connect
+3455910 link up
+3456850 sound Connected
+3478490 right 0b 99 8f 11 00 05 -57
+3481100 right 0b 99 8f 11 00 04 -49
+3595680 plays on
+3597900 right 0b 99 8f 11 00 05 -63
+3640850 did PauseMedia
+3640860 right 09 99 8f 11 00 05 -51
+3640890 plays off
+3645840 right 0d 99 9a 32 00 05 -41
+3646000 did PauseMedia
+3646000 right 51 99 9a 32 00 04 -36
+3646310 right 53 99 9a 32 00 05 -35
+3646540 did ResumeMedia
+3646580 plays on
+3646770 right 51 99 9a 32 00 05 -36
+3646900 did PauseMedia
+3646920 plays off
+3647730 left 31 99 aa 11 00 05 -57
+3652000 left 35 99 ba 11 00 05 -35
+3652230 left 35 99 ba 32 00 05 -40
+3652240 did HandBack
+3652240 right 55 99 ba 32 00 05 -44
+3652390 link down
+3652420 did DropLink
+3652420 sound Disconnected
+3652530 right 55 99 ba 3a 00 04 -43
+3652570 left 35 99 ba 3a 00 00 -39
+3652570 right 55 99 ba 3a 00 00 -47
+3665420 did ShowPopup
+3665420 left 34 99 ba 31 00 00 -51
+3666120 right 55 99 ba 31 00 00 -61
+3666490 left 35 99 ba 31 00 00 -53
+3667200 left 34 99 ba 31 00 00 -50
+3667540 right 00 f9 8f 11 00 00 -66
+3668740 right 13 f9 af 11 00 00 -67
+3668980 left 73 99 9a 31 00 00 -53
+3669450 did HidePopup
+3669560 right 13 99 aa 11 00 00 -68
+3672060 right 03 99 8f 11 00 00 -58
+3674420 right 0b 99 8f 11 00 00 -60
+3687600 left 23 99 8f 11 00 00 -54
+3688060 right 53 99 9f 11 00 00 -38
+3688190 right 53 99 9a 32 00 00 -46
+3688900 left 33 99 af 11 00 00 -54
+3691620 link up
+3693070 left 2b 99 8f 11 00 04 -70
+3693750 plays on
+3697690 left 23 99 8f 11 00 04 -57
+3698390 right 53 99 9a 33 00 04 -41
+3700420 left 33 99 af 11 00 04 -53
+3701240 right 51 99 9a 33 00 04 -38
+3701480 left 31 99 aa 11 00 04 -37
+3701830 left 35 99 ba 32 00 04 -32
+3701840 right 55 99 ba 33 00 04 -37
+3702070 right 55 99 ba 3b 00 04 -52
+3702320 left 35 99 ba 3a 00 04 -62
+3703840 did PassOn
+3703950 link down
+3704090 left 35 99 ba 3a 00 00 -68
+3704460 right 55 99 ba 3b 00 00 -70
+3704610 plays off
+3731270 did ShowPopup
+3731270 left 34 99 ba 31 00 00 -70
+3731850 left 35 99 ba 31 00 00 -65
+3731860 right 55 99 ba 31 00 00 -64
+3731980 right 55 99 ba 39 00 00 -75
+3732100 left 35 99 ba 39 00 00 -74
+3733000 did HidePopup
+3736000 did ShowPopup
+3736000 left 34 99 ba 32 00 00 -60
+3736480 left 34 99 ba 3a 00 00 -61
+3736640 left 25 99 ba 3a 00 00 -71
+3736720 left 35 99 ba 3a 00 00 -58
+3736840 right 55 99 ba 3a 00 00 -73
+3737390 did HidePopup
+3744190 did ShowPopup
+3744190 left 34 99 ba 31 00 00 -42
+3744800 left 25 99 ba 31 00 00 -53
+3744910 right 55 99 ba 31 00 00 -49
+3744920 left 35 99 ba 31 00 00 -44
+3749890 right 55 99 ba 39 00 00 -40
+3749900 left 35 99 ba 39 00 00 -34
+3750800 did HidePopup
+3825140 did ShowPopup
+3825140 right 55 99 ba 31 00 00 -43
+3825170 left 35 99 ba 31 00 00 -40
+3825730 left 25 99 ba 31 00 00 -45
+3826810 left 71 99 9a 31 00 00 -46
+3826940 right 11 99 aa 11 00 00 -57
+3827150 left 73 99 9a 31 00 00 -51
+3827160 usage false false false
+3827420 right 13 99 aa 11 00 00 -68
+3827850 did HidePopup
+3829260 link up
+3829410 left 73 99 9a 31 00 04 -41
+3829780 right 03 99 8f 11 00 04 -52
+3833810 did ConnectAudio
+3833810 click connect
+3833910 right 0b 99 8f 11 00 04 -58
+3834530 sound Connected
+3835830 plays on
+3836180 right 0b 99 8f 11 00 05 -52
+3836310 usage true false false
+3845360 did PauseMedia
+3845360 left 73 99 9f 11 00 05 -39
+3845390 plays off
+3845590 left 73 99 9a 32 00 05 -43
+3846070 right 13 99 af 11 00 05 -48
+3846490 usage false false false
+3847120 left 71 99 9a 32 00 05 -41
+3847480 right 11 99 aa 11 00 05 -46
+3848190 left 75 99 ba 32 00 05 -43
+3848300 did HandBack
+3848300 right 15 99 ba 32 00 05 -40
+3848450 link down
+3848470 did DropLink
+3848470 sound Disconnected
+3848550 left 75 99 ba 32 00 04 -39
+3848670 left 75 99 ba 32 00 00 -41
+3848790 right 15 99 ba 32 00 00 -47
+3849730 left 75 99 ba 3a 00 00 -38
+3849740 right 15 99 ba 3a 00 00 -45
+3851990 right 15 99 ba 3a 00 04 -61
+3852120 left 75 99 ba 3a 00 04 -42
+3862900 did ShowPopup
+3862900 right 14 99 ba 33 00 00 -46
+3863730 right 15 99 ba 33 00 00 -45
+3863970 left 71 99 9a 33 00 00 -43
+3865390 right 01 99 8f 13 00 00 -55
+3866950 right 03 99 8f 13 00 00 -72
+3866970 usage false false false
+3867660 did HidePopup
+3867660 right 0b 99 8f 13 00 00 -67
+3874900 plays on
+3875120 did PauseHere
+3875120 did ConnectAudio
+3875150 plays off
+3875240 link up
+3875880 right 0b 99 8f 13 00 04 -61
+3876250 did ResumeMedia
+3876250 sound Connected
+3876280 plays on
+3877150 usage true false false
+3878790 right 0b 99 8f 13 00 05 -54
+3884320 did PauseMedia
+3884320 right 09 99 8f 13 00 05 -66
+3884350 plays off
+3885260 usage false false false
+3885970 right 0d 99 9a 34 00 05 -38
+3886090 did PauseMedia
+3886090 right 51 99 9a 34 00 00 -41
+3886100 left 33 99 aa 13 00 05 -55
+3886360 did ResumeMedia
+3886380 plays on
+3886430 left 31 99 aa 13 00 05 -47
+3886560 did PauseMedia
+3886560 right 51 99 9a 34 00 05 -41
+3886580 plays off
+3887330 right 55 99 ba 34 00 05 -52
+3887390 did HandBack
+3887390 left 35 99 ba 34 00 05 -40
+3887530 link down
+3887570 did DropLink
+3887570 sound Disconnected
+3887760 left 35 99 ba 34 00 00 -49
+3887760 right 55 99 ba 34 00 00 -59
+3888810 right 55 99 ba 3c 00 00 -46
+3889060 left 35 99 ba 3c 00 00 -38
+3898550 did ShowPopup
+3898550 left 34 99 ba 31 00 00 -54
+3898820 right 55 99 ba 31 00 00 -52
+3899010 left 35 99 ba 31 00 00 -37
+3900440 left 21 99 8f 11 00 00 -48
+3903650 left 23 99 8f 11 00 00 -61
+3903670 usage false false false
+3904360 did HidePopup
+3906880 left 2b 99 8f 11 00 00 -65
+3914760 plays on
+3916130 did PauseHere
+3916130 did ConnectAudio
+3916200 plays off
+3916340 link up
+3917170 did ResumeMedia
+3917170 sound Connected
+3917200 plays on
+3917660 left 2b 99 8f 11 00 04 -64
+3917900 usage true false false
+3919190 left 2b 99 8f 11 00 05 -66
+3920710 plays off
+3920970 usage false false false
+3923650 did PauseMedia
+3923650 right 53 99 9f 12 00 05 -38
+3923780 right 53 99 9a 32 00 05 -44
+3924240 left 33 99 af 11 00 05 -67
+3925770 did PauseMedia
+3925770 right 55 99 ba 32 00 05 -47
+3926010 did HandBack
+3926010 left 35 99 ba 32 00 05 -41
+3926040 did DropLink
+3926040 sound Disconnected
+3926130 link down
+3926250 right 55 99 ba 3a 00 04 -44
+3926480 right 55 99 ba 3a 00 00 -56
+3926970 left 35 99 ba 3a 00 00 -68

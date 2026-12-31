@@ -1,0 +1,5 @@
+# The programs must run on a PC without the Visual C++ runtime installed.
+[target.aarch64-pc-windows-msvc]
+rustflags = ["-C", "target-feature=+crt-static"]
+[target.x86_64-pc-windows-msvc]
+rustflags = ["-C", "target-feature=+crt-static"]

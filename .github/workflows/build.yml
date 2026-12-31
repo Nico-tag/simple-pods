@@ -1,0 +1,72 @@
+# Builds both installers for trying them out: on request, and when a branch changes the app's version.
+# They stay with the run for two weeks; nothing is released. A release is made by release.yml.
+name: Build
+on:
+  workflow_dispatch:
+  push:
+    branches-ignore: [main]
+    paths: ["app/Cargo.toml", "app/Cargo.lock", ".github/workflows/build.yml"]
+permissions:
+  contents: read
+jobs:
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { target: aarch64-pc-windows-msvc, short: arm64 }
+          - { target: x86_64-pc-windows-msvc, short: x64 }
+    runs-on: windows-2025
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: rustup target add ${{ matrix.target }}
+      - run: npm ci && npm test
+        working-directory: app/ui
+        shell: bash
+      - name: Build
+        shell: bash
+        working-directory: app
+        run: |
+          version=$(sed -n 's/^version = "\(.*\)"/\1/p' Cargo.toml | head -1)
+          ./ui/node_modules/.bin/tauri build --no-bundle --target ${{ matrix.target }}
+          mkdir -p ../out
+          cp target/${{ matrix.target }}/release/simple-pods.exe "../out/Simple-pods-Setup-$version-${{ matrix.short }}.exe"
+          cd ../out && sha256sum *.exe
+      - name: Install, start, update and remove it
+        if: matrix.short == 'x64'
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = "Stop"
+          $setup = (Get-ChildItem out/*.exe)[0].FullName
+          $exe = "$env:LOCALAPPDATA\Simple-pods\simple-pods.exe"
+          function Run($flag) { $p = Start-Process $setup $flag -PassThru; if (-not $p.WaitForExit(60000)) { throw "$flag hangs" }; if ($p.ExitCode -ne 0) { throw "$flag gave $($p.ExitCode)" } }
+          Run "--install"
+          Start-Sleep 15
+          if (-not (Test-Path $exe)) { throw "not installed" }
+          if (-not (Get-Process simple-pods -ErrorAction SilentlyContinue)) { throw "not running" }
+          Start-Process $exe "--open"; Start-Sleep 10
+          if ((Get-Process simple-pods).Count -gt 1) { throw "two copies" }
+          Run "--install"
+          Start-Sleep 10
+          if (-not (Get-Process simple-pods -ErrorAction SilentlyContinue)) { throw "not running after an update" }
+          Add-Type -AssemblyName System.Windows.Forms, System.Drawing
+          $b = [System.Windows.Forms.Screen]::PrimaryScreen.Bounds
+          $i = New-Object System.Drawing.Bitmap $b.Width, $b.Height
+          [System.Drawing.Graphics]::FromImage($i).CopyFromScreen(0, 0, 0, 0, $i.Size)
+          New-Item -ItemType Directory -Force try | Out-Null
+          $i.Save("$pwd\try\screen.png")
+          Copy-Item "$env:LOCALAPPDATA\io.github.simple-pods\*.log" try
+          Run "--uninstall"
+          if (Test-Path $exe) { throw "still there" }
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: Simple-pods-${{ matrix.short }}
+          path: |
+            out/
+            try/
+          retention-days: 14

@@ -1,0 +1,25 @@
+[package]
+name = "simple-pods"
+description = "AirPods on Windows: case card, battery, connect and hand back. No driver, no admin rights."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[build-dependencies]
+tauri-build = { version = "2.8", features = [] }
+
+[dependencies]
+bud-core = { path = "../crates/core" }
+serde.workspace = true
+serde_json.workspace = true
+tauri = { version = "2.13", features = ["tray-icon", "image-png"] }
+tauri-plugin-single-instance = "2"
+
+[target.'cfg(windows)'.dependencies]
+bud-win = { path = "../crates/win" }
+windows-core.workspace = true
+
+[features]
+# Serve the built UI from inside the program. The Tauri command line switches it on by itself.
+custom-protocol = ["tauri/custom-protocol"]

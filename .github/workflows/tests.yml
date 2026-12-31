@@ -1,0 +1,22 @@
+name: Tests
+on:
+  push:
+    branches: [main]
+    paths: ["app/**", ".github/workflows/tests.yml"]
+  pull_request:
+    paths: ["app/**", ".github/workflows/tests.yml"]
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: sudo apt-get update && sudo apt-get install -y libgtk-3-dev libwebkit2gtk-4.1-dev
+      - run: npm ci && npm run build && npm test
+        working-directory: app/ui
+      - run: cargo test --workspace --locked
+        working-directory: app

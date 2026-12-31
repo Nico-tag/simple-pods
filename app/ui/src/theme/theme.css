@@ -1,0 +1,110 @@
+/*
+ * THE LOOK. Every colour, font, radius and shadow of the app is in this file, and nowhere else.
+ * To restyle the app, change these values or replace the file. Layout and motion are in
+ * ../layout.css; the light on the case and earbuds is part of the picture, in ../art/shaders.ts.
+ *
+ * Today's look follows an iOS system card. San Francisco may not be shipped with a Windows app,
+ * so the type is Inter (SIL Open Font License, see public/licenses).
+ */
+@font-face {
+  font-family: "Inter";
+  src: url("./fonts/inter-latin-opsz-normal.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: block;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Inter";
+  src: url("./fonts/inter-latin-ext-opsz-normal.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: block;
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0305-0307, U+0309-0328, U+032A-036F, U+1E00-1E9F, U+1EF2-1EFF, U+2C60-2C7F, U+A720-A7FF;
+}
+
+:root[data-look="dark"] {
+  color-scheme: dark;
+}
+:root[data-look="system"] {
+  color-scheme: light dark;
+}
+:root {
+  /* Light, unless the settings say otherwise. `light-dark()` below follows this line. */
+  color-scheme: light;
+
+  /* Type. The optical size of the font turns large text into Inter Display by itself. */
+  --font: "Inter", "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif;
+  --text-name: 700 23.5px/30px var(--font);
+  --text-nav: 600 15px/20px var(--font);
+  --text-body: 400 15px/20px var(--font);
+  --text-button: 600 15px/20px var(--font);
+  --text-number: 400 13.5px/18px var(--font);
+  --track-number: -0.02em;
+  --text-small: 400 12.5px/16px var(--font);
+  --text-badge: 700 9px/1 var(--font);
+  --track-name: -0.014em;
+  --track-body: -0.012em;
+
+  /* Surfaces */
+  --card: light-dark(#ffffff, #1c1c1e);
+  --page: light-dark(#f2f2f7, #1c1c1e);
+  --cell: light-dark(#ffffff, #2c2c2e);
+  --cell-press: light-dark(#e5e5ea, #3a3a3c);
+  --divider: light-dark(rgb(60 60 67 / 0.16), rgb(84 84 88 / 0.6));
+  --card-edge: light-dark(rgb(0 0 0 / 0.05), rgb(255 255 255 / 0.1));
+  --card-shadow: 0 8px 28px light-dark(rgb(0 0 0 / 0.2), rgb(0 0 0 / 0.5)), 0 1px 4px light-dark(rgb(0 0 0 / 0.08), rgb(0 0 0 / 0.3));
+
+  /* Text */
+  --ink: light-dark(#000000, #ffffff);
+  --ink-soft: light-dark(#6c6c70, #a1a1a8);
+  --ink-danger: light-dark(#d70015, #ff6961);
+
+  /* Controls */
+  --accent: #0071e3;
+  --accent-hover: #0068d1;
+  --accent-press: #005cb9;
+  --on-accent: #ffffff;
+  --control: light-dark(#ebebef, #39393d);
+  --control-hover: light-dark(#e2e2e7, #434348);
+  --control-press: light-dark(#d6d6dc, #4d4d52);
+  --link: light-dark(#0069d2, #4aa8ff);
+  --segment: light-dark(#ffffff, #636366);
+  --switch-off: light-dark(#e6e6eb, #39393d);
+  --switch-edge: light-dark(#8e8e93, #8e8e93);
+  --switch-on: light-dark(#2fa84f, #30b956);
+  --switch-knob: #ffffff;
+  --knob-shadow: 0 1px 4px rgb(0 0 0 / 0.22);
+  --focus: light-dark(#0069d2, #4aa8ff);
+
+  /* Battery */
+  --ring: light-dark(#eae9ed, #3a3a3c);
+  --ring-level: light-dark(#2cbe4d, #30d158);
+  --ring-low: light-dark(#ff3b30, #ff453a);
+  --badge: light-dark(#000000, #ffffff);
+  --on-badge: light-dark(#ffffff, #1c1c1e);
+  --done: light-dark(#248a3d, #30d158);
+
+  /* Shape. `corner-shape` gives the continuous corner of an Apple device; its radius is where the
+     curve begins. Browsers without it draw the plain radius. */
+  --radius-card: 42px;
+  --radius-card-smooth: 71px;
+  /* The groups share the centre of the card's corner, about 42 less the 16 between them, and never
+     more than half a row, so a group of one row is a capsule like the button. */
+  --radius-group: 22px;
+  --corner: superellipse(1.69);
+
+  /* The case's light, read by ../art. Plain colours only. */
+  --art-led: #05fa94;
+  --art-led-low: #ff9f0a;
+
+  /* The drawings of headphones in one piece, ../art/pieces.ts. */
+  --shell-light: light-dark(#fbfbfd, #f1f1f5);
+  --shell: light-dark(#e3e3ea, #c9c9d2);
+  --shell-shade: light-dark(#b9b9c4, #8d8d99);
+  --pad: light-dark(#8e8e99, #4a4a52);
+  --pad-shade: light-dark(#6f6f7a, #34343a);
+}
+@supports (corner-shape: superellipse(1.69)) {
+  :root {
+    --radius-card: var(--radius-card-smooth);
+  }
+}

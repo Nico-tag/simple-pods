@@ -1,0 +1,261 @@
+# 0.5.7 on the laptop, from the laptop's log of 0.5.7, its first start: milliseconds since that start,
+# and what happened. left/right: the bytes that bud said when they changed, and dBm. did: what 0.5.7 did
+# then. In this whole log Windows told of no link.
+38 sound Disconnected
+47 plays off
+40673 did ShowPopup
+40673 did ShutDoor
+40673 left 34 99 b4 31 00 00 -49
+41020 right 55 99 b4 39 00 00 -46
+41264 left 35 99 b4 39 00 00 -50
+42168 did HidePopup
+42920 left 35 99 b4 39 00 04 -44
+43521 right 55 99 b4 39 00 04 -47
+46683 did OpenDoor
+116514 did ShowPopup
+116514 did ShutDoor
+116515 left 35 99 b4 31 00 00 -40
+116737 right 55 99 b4 31 00 00 -42
+117090 left 31 99 a4 11 00 00 -39
+117202 right 51 99 94 31 00 00 -38
+118051 left 33 99 a4 11 00 00 -52
+118757 did HidePopup
+120065 left 21 99 8f 11 00 00 -59
+121354 left 23 99 8f 11 00 00 -56
+122519 did OpenDoor
+122532 left 2b 99 8f 11 00 00 -73
+132162 right 53 99 94 32 00 00 -42
+132403 left 33 99 af 11 00 00 -55
+133356 right 51 99 94 32 00 00 -41
+133573 left 31 99 a4 11 00 00 -36
+133704 left 35 99 b4 11 00 00 -36
+133958 right 55 99 b4 32 00 00 -49
+134067 left 35 99 b4 3a 00 00 -39
+134306 right 55 99 b4 3a 00 00 -47
+138136 did ShowPopup
+138136 did ShutDoor
+138136 left 35 99 b4 33 00 00 -42
+138341 right 55 99 b4 33 00 00 -38
+144144 did OpenDoor
+145956 right 11 99 a4 13 00 04 -62
+145980 left 71 99 94 33 00 04 -40
+146522 left 73 99 94 33 00 04 -40
+147227 did HidePopup
+147950 right 13 99 a4 13 00 04 -65
+156486 left 71 99 94 33 00 04 -42
+156605 right 15 99 b4 14 00 04 -38
+156856 right 15 99 b4 34 00 04 -40
+157086 right 15 99 b4 3c 00 04 -48
+157134 sound Connected
+157377 did HandBack
+157377 left 75 99 b4 3b 00 04 -43
+157480 did DropLink
+157480 did ShutDoor
+157480 sound Disconnected
+157921 right 15 99 b4 3c 00 00 -56
+158379 left 75 99 b4 3b 00 00 -49
+160388 right 15 99 b4 3c 00 04 -58
+169667 did ShowPopup
+169668 left 75 99 b4 31 00 00 -42
+170024 right 15 99 b4 31 00 00 -42
+172212 right 15 99 b4 31 00 04 -37
+172283 left 75 99 b4 31 00 04 -37
+175667 did OpenDoor
+181531 left 71 99 94 31 00 04 -37
+185254 right 13 99 a4 11 00 04 -62
+185340 left 73 99 94 31 00 04 -37
+185646 sound Connected
+187454 did HidePopup
+188158 left 73 99 94 31 00 05 -38
+188292 right 13 99 a4 11 00 05 -60
+250246 did HandBack
+250246 click disconnect
+250283 did DropLink
+250283 sound Disconnected
+250441 left 73 99 94 31 00 00 -40
+250556 right 13 99 a4 11 00 00 -60
+251983 right 03 99 8f 11 00 00 -60
+254486 right 0b 99 8f 11 00 04 -60
+263633 right 0b 99 8f 11 00 05 -52
+266592 right 0b 99 8f 11 00 04 -63
+268388 right 51 99 94 33 00 00 -38
+268390 left 23 99 8f 11 00 04 -54
+268490 right 53 99 94 33 00 04 -41
+270394 left 33 99 a4 11 00 04 -63
+271696 right 51 99 94 33 00 04 -44
+272309 left 35 99 b4 11 00 04 -39
+272400 did ShutDoor
+272400 left 35 99 b4 12 00 04 -47
+272520 right 55 99 b4 33 00 04 -43
+272648 left 35 99 b4 32 00 04 -37
+274310 left 35 99 b4 3a 00 04 -39
+274320 right 55 99 b4 3b 00 04 -42
+277859 did ShowPopup
+277860 right 55 99 b4 34 00 04 -48
+277978 left 35 99 b4 33 00 04 -38
+283888 did OpenDoor
+286997 left 25 99 b4 33 00 04 -40
+287107 left 71 99 94 33 00 04 -35
+287348 right 11 99 a4 14 00 04 -63
+288188 right 13 99 a4 14 00 04 -66
+288900 did HidePopup
+290673 left 73 99 94 33 00 04 -37
+292108 right 03 99 8f 14 00 04 -70
+297920 right 0b 99 8f 14 00 04 -65
+382307 left 23 99 8f 13 00 04 -59
+382998 right 53 99 9f 14 00 04 -36
+383123 did ShutDoor
+383124 right 53 99 94 15 00 04 -41
+383229 right 53 99 94 35 00 04 -35
+384305 left 31 99 a4 13 00 04 -56
+384547 right 51 99 94 35 00 04 -41
+387651 left 35 99 b4 34 00 04 -43
+387657 right 55 99 b4 35 00 04 -39
+389136 did OpenDoor
+389186 left 35 99 b4 3c 00 04 -46
+389196 right 55 99 b4 3d 00 04 -49
+393566 left 34 99 b4 3c 00 04 -41
+425012 left 35 99 b4 38 00 00 -40
+425242 did ShowPopup
+425243 did ShutDoor
+425243 left 35 99 b4 31 00 00 -40
+425378 left 25 99 b4 31 00 00 -40
+426315 left 71 99 94 31 00 00 -41
+426915 left 73 99 94 31 00 00 -45
+427629 did HidePopup
+427741 right 13 99 a4 10 00 00 -60
+429172 right 13 99 a4 10 00 04 -59
+429396 left 73 99 94 31 00 04 -45
+429707 did ConnectAudio
+429707 did OpenDoor
+429707 click connect
+430116 left 73 99 94 31 00 08 -45
+430465 left 73 99 94 31 00 04 -42
+430588 did ResumeMedia
+430588 sound Connected
+431665 right 03 99 8f 10 00 04 -57
+436649 right 0b 99 8f 10 00 04 -76
+445397 right 0b 99 8f 10 00 05 -68
+474396 right 0b 99 8f 10 00 04 -66
+477949 right 0b 99 8f 10 00 05 -59
+492632 right 0b 99 8f 10 00 04 -64
+495352 plays on
+495713 right 0b 99 8f 10 00 05 -56
+537019 plays off
+538894 plays on
+549682 sleeps
+549683 did HandBack
+549683 did RadioOff
+550472 did PauseLost
+550504 sound Disconnected
+572183 wakes
+572183 did OpenDoor
+572380 plays off
+574938 right 0b 99 8f 10 00 04 -52
+578351 did ConnectAudio
+578352 click connect
+580106 right 0b 99 8f 10 00 0c -58
+580333 right 0b 99 8f 10 00 08 -60
+580830 right 0b 99 8f 10 00 04 -61
+580866 did WarmLink
+584353 did ConnectAudio
+586862 did WarmLink
+590354 did ConnectAudio
+592863 did WarmLink
+600969 sound Connected
+617013 right 0b 99 8f 10 00 05 -62
+718347 right 0b 99 8f 10 00 04 -61
+721882 right 0b 99 8f 10 00 05 -65
+766166 right 0b 99 8f 10 00 04 -59
+770669 right 0b 99 8f 10 00 05 -61
+779593 plays on
+785855 did HandBack
+785855 click disconnect
+785941 did DropLink
+785941 sound Disconnected
+785958 right 0b 99 8f 10 00 04 -61
+791547 right 0b 99 8f 10 00 05 -57
+795898 plays off
+797821 did ConnectAudio
+797822 click connect
+800327 did WarmLink
+803834 did ConnectAudio
+806349 did WarmLink
+807443 right 0b 99 8f 10 00 0d -59
+807687 right 0b 99 8f 10 00 04 -61
+809847 did ConnectAudio
+811283 plays on
+812359 did WarmLink
+824473 did ConnectAudio
+824474 click connect
+826974 did WarmLink
+828371 sound Connected
+829764 right 0b 99 8f 10 00 05 -59
+843144 did PauseMedia
+843144 click disconnect
+844384 did HandBack
+844476 did DropLink
+844476 sound Disconnected
+846184 right 0b 99 8f 10 00 00 -57
+847133 right 0b 99 8f 10 00 04 -59
+848798 right 0b 99 8f 10 00 05 -65
+853178 plays off
+853430 right 0b 99 8f 10 00 04 -66
+858234 did ConnectAudio
+858234 click connect
+860108 plays on
+860747 did WarmLink
+861367 right 0b 99 8f 10 00 08 -60
+861960 right 0b 99 8f 10 00 04 -63
+864248 did ConnectAudio
+866755 did WarmLink
+870259 did ConnectAudio
+872774 did WarmLink
+880348 did ConnectAudio
+880349 click connect
+882094 sound Connected
+882410 right 0b 99 8f 10 00 05 -60
+895642 plays off
+896503 right 0b 99 8f 10 00 04 -65
+908394 did HandBack
+908395 click disconnect
+908575 did DropLink
+908575 sound Disconnected
+911340 right 0b 99 8f 10 00 05 -59
+920840 right 0b 99 8f 10 00 04 -59
+923519 did ConnectAudio
+923519 click connect
+926024 did WarmLink
+929522 did ConnectAudio
+932036 did WarmLink
+935535 did ConnectAudio
+937070 plays on
+938049 did WarmLink
+943507 did ConnectAudio
+943508 click connect
+945299 sound Connected
+945619 right 0b 99 8f 10 00 05 -63
+958430 plays off
+1058545 right 0b 99 8f 10 00 04 -63
+1060680 right 0b 99 8f 10 00 05 -62
+1100327 right 0b 99 8f 10 00 04 -66
+1156563 did HandBack
+1156564 click disconnect
+1156653 did DropLink
+1156653 sound Disconnected
+1157262 right 0b 99 8f 10 00 00 -63
+1161532 right 0b 99 8f 10 00 04 -58
+1165345 right 0b 99 8f 10 00 05 -66
+1170805 right 0b 99 8f 10 00 04 -68
+1172965 did ConnectAudio
+1172966 click connect
+1175473 did WarmLink
+1178975 did ConnectAudio
+1181488 did WarmLink
+1184978 did ConnectAudio
+1187483 did WarmLink
+1192178 did ConnectAudio
+1192179 click connect
+1194205 did ResumeMedia
+1194205 sound Connected
+1200013 right 0b 99 8f 10 00 05 -59

@@ -1,0 +1,432 @@
+# 0.5.0 on the laptop, from the laptop's log of 0.5.0: milliseconds since its start, and what
+# happened. left/right: the bytes that bud said when they changed, and dBm. did: what 0.5.0 did then.
+53 sound Disconnected
+65 plays off
+16367 did WarmLink
+16369 did WarmLink
+19379 did WarmLink
+21446 did WarmLink
+21447 did WarmLink
+23314 did WarmLink
+23316 did WarmLink
+24339 did WarmLink
+27353 did WarmLink
+30359 did WarmLink
+33362 did WarmLink
+237283 did ShowPopup
+237283 left 71 aa 91 31 00 00 -69
+237317 right 11 aa a1 10 00 00 -46
+240314 left 71 aa 91 31 00 04 -52
+241837 right 11 aa a1 10 00 04 -61
+246127 left 73 aa 91 31 00 04 -52
+249092 left 73 aa 91 32 00 04 -48
+249203 left 75 aa b1 32 00 04 -48
+249208 right 15 aa bf 10 00 04 -74
+249571 right 15 aa b1 39 00 04 -47
+249577 left 75 aa b1 3a 00 04 -51
+250981 did ShowPopup
+250981 left 75 aa b1 33 00 04 -46
+251462 right 15 aa b1 32 00 04 -65
+254177 left 75 aa b1 3b 00 04 -64
+254301 right 15 aa b1 3a 00 04 -63
+256791 did ShowPopup
+256791 left 75 aa b1 34 00 04 -67
+256918 right 15 aa b1 33 00 04 -61
+260711 right 15 aa b1 3b 00 04 -61
+260722 left 75 aa b1 3c 00 04 -56
+264870 right 14 aa b1 3b 00 04 -63
+268196 right 04 fa 91 3b 00 04 -68
+285053 did ShowPopup
+285054 right 14 aa b1 11 00 00 -56
+285865 right 05 aa b1 19 00 00 -56
+286118 right 15 aa b1 19 00 00 -50
+286241 left 75 aa b1 19 00 00 -58
+298710 right 14 aa b1 31 00 00 -50
+299056 right 14 aa b1 39 00 00 -49
+299405 right 15 aa b1 39 00 00 -57
+299410 left 75 aa b1 39 00 00 -50
+301196 did ShowPopup
+301197 left 75 aa b1 32 00 00 -67
+301300 right 15 aa b1 32 00 00 -83
+301898 left 75 aa b1 3a 00 00 -65
+301912 right 15 aa b1 3a 00 00 -54
+304276 right 15 aa b1 3a 00 04 -44
+304521 left 75 aa b1 3a 00 04 -60
+306057 right 14 aa b1 3a 00 04 -48
+339404 did ShowPopup
+339405 right 04 fa 91 11 00 00 -56
+340472 right 04 fa 91 11 00 04 -56
+341529 right 14 aa b1 19 00 04 -56
+341778 right 14 aa b1 12 00 04 -54
+342365 left 75 aa b1 32 00 04 -44
+342851 right 15 aa b1 12 00 04 -55
+344774 right 05 aa 91 32 00 04 -63
+344842 left 31 aa a1 12 00 04 -70
+344856 right 51 aa 91 32 00 04 -53
+345204 right 53 aa 91 32 00 04 -48
+345941 left 23 aa 8f 12 00 04 -59
+350076 left 2b aa 8f 12 00 04 -60
+351626 did WarmLink
+351627 did WarmLink
+352655 did WarmLink
+355346 did ConnectAudio
+355346 click connect
+355374 link up
+356306 sound Connected
+376200 did PauseMedia
+376200 right 01 aa 8f 12 00 04 -56
+378095 right 51 aa 91 33 00 04 -51
+379400 left 35 aa b1 33 00 04 -71
+379522 right 55 aa b1 3b 00 04 -51
+379525 left 35 aa b1 3b 00 04 -54
+383424 link down
+383563 did PauseLost
+383563 sound Disconnected
+417641 did ShowPopup
+417641 left 34 aa b1 11 00 00 -61
+417875 left 34 aa b1 19 00 00 -64
+418683 left 35 aa b1 19 00 00 -62
+419043 right 55 aa b1 19 00 00 -49
+419700 link up
+419856 left 35 aa b1 19 00 04 -56
+420009 right 55 aa b1 19 00 04 -70
+421970 link down
+1063745 left 34 aa b1 11 00 00 -38
+1064393 left 25 aa b1 11 00 00 -49
+1064749 left 35 aa b1 11 00 00 -48
+1065177 right 55 aa b1 11 00 00 -42
+1065434 left 35 aa b1 11 00 04 -47
+1065541 link up
+1065884 right 55 aa b1 11 00 04 -42
+1066361 sound Connected
+1069297 right 11 aa a1 11 00 04 -50
+1069306 left 71 aa 91 31 00 00 -48
+1069418 left 71 aa 91 31 00 04 -37
+1074539 right 15 aa b1 12 00 04 -48
+1074781 right 15 aa b1 32 00 04 -48
+1075226 left 75 aa b1 31 00 05 -42
+1075462 right 15 aa b1 32 00 05 -49
+1081442 right 11 aa a1 12 00 05 -50
+1081518 left 71 aa 91 31 00 05 -39
+1084131 right 13 aa a1 12 00 05 -43
+1084826 left 73 aa 91 31 00 05 -41
+1085202 left 73 aa 91 31 00 04 -42
+1088859 right 03 aa 8f 12 00 04 -57
+1180443 plays on
+1180667 plays off
+1180907 plays on
+1182923 plays off
+1183373 plays on
+1183696 right 0b aa 8f 12 00 05 -51
+1191123 plays off
+1191289 plays on
+1203530 did PauseMedia
+1203531 right 09 aa 8f 12 00 05 -49
+1203554 plays off
+1215372 left 23 aa 8f 11 00 04 -49
+1239958 plays on
+1241822 left 2b aa 8f 11 00 05 -55
+1262375 did PauseMedia
+1262376 left 29 aa 8f 11 00 05 -57
+1262400 plays off
+1267113 did ResumeMedia
+1267113 left 2b aa 8f 11 00 05 -54
+1267142 plays on
+1279668 did PauseMedia
+1279669 left 29 aa 8f 11 00 05 -60
+1279689 plays off
+1281904 did ResumeMedia
+1281905 left 2b aa 8f 11 00 05 -51
+1281947 plays on
+1295131 did PauseMedia
+1295132 left 29 aa 8f 11 00 05 -60
+1295157 plays off
+1297171 did ResumeMedia
+1297172 left 2b aa 8f 11 00 05 -60
+1297195 plays on
+1337065 did HandBack
+1337066 click disconnect
+1337090 plays off
+1337207 link down
+1337239 did DropLink
+1337239 sound Disconnected
+1338144 left 22 fa 8f 11 00 00 -51
+1339118 left 22 fa 8f 11 00 04 -54
+1340297 left 2b aa 8f 11 00 04 -58
+1342563 left 2b aa 8f 11 00 05 -63
+1350851 left 2b aa 8f 11 00 04 -54
+1373740 did WarmLink
+1373882 link up
+1374719 did ConnectAudio
+1374720 click connect
+1375437 did ResumeMedia
+1375437 sound Connected
+1375590 plays on
+1377377 left 2b aa 8f 11 00 05 -54
+1392422 did PauseMedia
+1392422 left 29 aa 8f 11 00 05 -49
+1392450 plays off
+1397959 did ResumeMedia
+1397960 left 2b aa 8f 11 00 05 -49
+1397989 plays on
+1401033 did PauseMedia
+1401034 left 29 aa 8f 11 00 05 -53
+1401050 plays off
+1403504 did ResumeMedia
+1403505 left 2b aa 8f 11 00 05 -49
+1403525 plays on
+1436498 did PauseMedia
+1436498 right 53 aa 91 53 00 05 -38
+1436757 right 53 aa 91 33 00 05 -43
+1437266 left 33 aa af 11 00 05 -44
+1438877 did PauseMedia
+1438877 right 55 aa b1 33 00 05 -41
+1438909 plays off
+1438983 left 35 aa b1 32 00 05 -39
+1439239 right 55 aa b1 3b 00 05 -41
+1439345 left 35 aa b1 3a 00 05 -37
+1443345 link down
+1443453 did PauseLost
+1443454 sound Disconnected
+1456813 did ShowPopup
+1456813 left 34 aa b1 11 00 00 -34
+1457584 left 35 aa b1 11 00 00 -35
+1457592 right 55 aa b1 11 00 00 -39
+1457838 left 34 aa b1 11 00 00 -34
+1458801 left 71 aa 91 31 00 00 -43
+1458910 right 11 aa a1 11 00 00 -43
+1461287 left 73 aa 91 31 00 00 -43
+1462607 right 03 aa 8f 11 00 00 -68
+1466987 right 0b aa 8f 11 00 00 -66
+1471096 did WarmLink
+1471097 did WarmLink
+1471248 link up
+1471481 did WarmLink
+1471591 right 0b aa 8f 11 00 04 -66
+1473555 did WarmLink
+1476574 did WarmLink
+1476825 did ConnectAudio
+1476825 click connect
+1477589 sound Connected
+1484823 did PauseMedia
+1484824 right 53 aa 91 12 00 04 -27
+1484916 right 53 aa 91 32 00 04 -26
+1485643 left 33 aa af 11 00 04 -45
+1486810 right 51 aa 91 32 00 04 -34
+1487050 left 35 aa b1 32 00 04 -31
+1487280 right 55 aa b1 3a 00 04 -32
+1487284 left 35 aa b1 3a 00 04 -31
+1491251 link down
+1491266 did PauseLost
+1491266 sound Disconnected
+1493206 did WarmLink
+1493207 did WarmLink
+1495903 link up
+1496657 did ShowPopup
+1496657 right 55 aa b1 31 00 04 -37
+1497029 left 35 aa b1 31 00 04 -30
+1497624 left 25 aa b1 31 00 04 -29
+1499626 link down
+1500224 right 02 fa 8f 11 00 00 -56
+1503428 left 73 aa 91 31 00 00 -26
+1503447 right 13 aa a1 11 00 00 -55
+1512934 right 03 aa 8f 11 00 00 -68
+1532992 right 0b aa 8f 11 00 00 -49
+1539626 right 00 fa 8f 11 00 00 -51
+1539762 left 22 fa 8f 11 00 00 -54
+1540336 left 23 fa 8f 11 00 00 -55
+1540586 right 53 aa 91 12 00 00 -40
+1540813 right 53 aa 91 32 00 00 -36
+1541762 left 31 aa a1 11 00 00 -41
+1541778 right 51 aa 91 32 00 00 -37
+1543142 right 55 aa b1 32 00 00 -47
+1543308 left 35 aa b1 32 00 00 -40
+1543660 left 35 aa b1 3a 00 00 -37
+1543882 right 55 aa b1 3a 00 00 -38
+1544995 did WarmLink
+1544996 did WarmLink
+1546190 link up
+1546493 left 35 aa b1 3a 00 04 -37
+1546863 did ShowPopup
+1546863 right 55 aa b1 33 00 04 -41
+1547094 left 35 aa b1 33 00 04 -37
+1548148 did WarmLink
+1548898 did ConnectAudio
+1548899 click connect
+1549787 sound Connected
+1551719 left 71 aa 91 33 00 00 -33
+1551859 left 71 aa 91 33 00 04 -37
+1552072 right 11 aa a1 13 00 04 -47
+1552442 left 73 aa 91 33 00 04 -32
+1552890 right 13 aa a1 13 00 04 -63
+1554443 right 03 aa 8f 13 00 04 -62
+1559574 right 0b aa 8f 13 00 04 -53
+1560516 usage false false false
+1622084 did HandBack
+1622084 click disconnect
+1622232 link down
+1622271 did DropLink
+1622271 sound Disconnected
+1622344 right 0b aa 8f 13 00 00 -60
+1650608 right 0b aa 8f 13 00 04 -53
+1653664 right 0b aa 8f 13 00 05 -56
+1657580 did WarmLink
+1657797 link up
+1657955 right 0b aa 8f 13 00 0d -51
+1658085 right 0b aa 8f 13 00 04 -49
+1660584 did WarmLink
+1663586 did WarmLink
+1666589 did WarmLink
+1668086 plays on
+1669264 did DropLink
+1669264 sound Connected
+1669414 link down
+1669595 did PauseLost
+1669595 sound Disconnected
+1669620 plays off
+1671352 right 0b aa 8f 13 00 00 -46
+1677996 plays on
+1680096 plays off
+1680292 plays on
+1686181 plays off
+1687689 plays on
+1693979 did ConnectAudio
+1693980 click connect
+1694965 link up
+1695100 right 0b aa 8f 13 00 04 -52
+1695763 sound Connected
+1696410 usage true false false
+1698366 right 0b aa 8f 13 00 05 -59
+1700250 did HandBack
+1700250 click disconnect
+1700296 did DropLink
+1700296 sound Disconnected
+1700397 link down
+1700456 usage false false false
+1700806 right 02 fa 8f 13 00 00 -53
+1703663 right 0b aa 8f 13 00 00 -56
+1721820 did ConnectAudio
+1721821 click connect
+1721906 link up
+1722606 did ResumeMedia
+1722606 sound Connected
+1722902 right 0b aa 8f 13 00 04 -51
+1723608 right 0b aa 8f 13 00 05 -51
+1724073 usage true false false
+1733428 did HandBack
+1733429 click disconnect
+1733471 did DropLink
+1733471 sound Disconnected
+1733523 right 0b aa 8f 13 00 04 -51
+1733567 link down
+1734193 usage false false false
+1734464 right 02 fa 8f 13 00 00 -48
+1737333 right 0b aa 8f 13 00 00 -51
+1759407 left 23 aa 8f 13 00 00 -54
+1760007 right 53 aa 91 14 00 00 -38
+1760247 right 53 aa 91 34 00 00 -42
+1761887 left 33 aa af 13 00 00 -32
+1762249 right 55 aa b1 34 00 00 -36
+1762493 left 35 aa b1 3c 00 00 -43
+1762504 right 55 aa b1 3c 00 00 -38
+1763800 did ShowPopup
+1763801 right 55 aa b1 35 00 00 -43
+1763817 left 35 aa b1 35 00 00 -37
+1770571 right 55 aa b1 3d 00 00 -50
+1770734 left 35 aa b1 3d 00 00 -30
+1774245 did ShowPopup
+1774246 left 35 aa b1 36 00 00 -35
+1774353 right 55 aa b1 36 00 00 -37
+1781937 left 35 aa b1 3e 00 00 -64
+1781952 right 55 aa b1 3e 00 00 -60
+1785171 did ShowPopup
+1785171 right 55 aa b1 37 00 00 -72
+1785516 left 35 aa b1 37 00 00 -64
+1788115 left 35 aa b1 3f 00 00 -59
+1788120 right 55 aa b1 3f 00 00 -61
+1789302 did ShowPopup
+1789302 right 55 aa b1 30 00 00 -45
+1789433 left 35 aa b1 30 00 00 -46
+1793346 left 31 aa a1 10 00 00 -50
+1793589 left 21 aa 8f 10 00 00 -43
+1801287 right 51 aa 9f 10 00 00 -52
+1801651 right 51 aa 91 31 00 00 -52
+1802142 left 31 aa af 10 00 00 -59
+1804172 left 35 aa b1 31 00 00 -49
+1804179 right 55 aa b1 31 00 00 -52
+1807467 right 55 aa b1 39 00 00 -62
+1807817 left 35 aa b1 39 00 00 -65
+1818668 left 34 aa b1 31 00 00 -74
+1819392 right 55 aa b1 31 00 00 -89
+1819503 link up
+1819517 left 35 aa b1 31 00 04 -68
+1819595 right 55 aa b1 31 00 04 -70
+1822186 left 25 aa b1 31 00 04 -65
+1824799 left 2d aa 91 31 00 04 -54
+1824811 usage false false false
+1826940 left 2b aa 8f 11 00 04 -47
+1833033 sound Connected
+1833934 left 2b aa 8f 11 00 05 -50
+1833949 usage true false false
+1841848 did HandBack
+1841848 click disconnect
+1841880 did DropLink
+1841880 sound Disconnected
+1841980 link down
+1842041 usage false false false
+1843034 left 22 fa 8f 11 00 04 -46
+1845075 left 2b aa 8f 11 00 04 -44
+1846960 left 2b aa 8f 11 00 05 -46
+1851922 did ConnectAudio
+1851923 click connect
+1852599 link up
+1853603 did ResumeMedia
+1853604 sound Connected
+1854194 usage true false false
+1857465 plays off
+1858255 usage false false false
+1864974 plays on
+1865350 usage true false false
+1949185 plays off
+1949536 usage false false false
+1961168 left 2b aa 8f 11 00 04 -51
+2105910 did HandBack
+2105911 click disconnect
+2106062 link down
+2106080 did DropLink
+2106080 sound Disconnected
+2110831 left 2b aa 8f 11 00 05 -48
+2117411 plays on
+2125936 plays off
+2126225 plays on
+2126270 plays off
+2129698 did ConnectAudio
+2129700 click connect
+2129887 link up
+2130595 left 2b aa 8f 11 00 04 -56
+2131009 sound Connected
+2133063 left 2b aa 8f 11 00 05 -59
+2135364 plays on
+2135424 usage true false false
+2139331 plays off
+2139479 usage false false false
+2150207 left 2b aa 8f 11 00 04 -62
+2214775 did PauseMedia
+2214775 right 53 aa 9f 11 00 04 -45
+2214896 right 53 aa 91 32 00 04 -50
+2215023 left 33 aa af 11 00 04 -79
+2215743 right 51 aa 91 32 00 04 -45
+2216207 left 31 aa a1 11 00 04 -73
+2217738 right 53 aa 91 32 00 04 -61
+2217877 right 55 aa b1 32 00 04 -58
+2217996 did PauseMedia
+2217997 left 35 aa b1 32 00 04 -48
+2218241 right 55 aa b1 3a 00 04 -62
+2218459 left 35 aa b1 3a 00 04 -52
+2218693 right 55 aa b1 33 00 04 -53
+2219082 left 35 aa b1 33 00 04 -48
+2220243 right 55 aa b1 3b 00 04 -62
+2220462 left 35 aa b1 3b 00 04 -52
+2224293 link down
+2224302 did PauseLost
+2224302 sound Disconnected

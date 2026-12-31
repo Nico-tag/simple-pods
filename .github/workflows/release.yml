@@ -1,0 +1,47 @@
+# Builds both installers on GitHub's machines, on request, and puts them with their checksums into a draft
+# release. A person reads the draft and publishes it; GitHub creates the version's tag at that moment.
+name: Release
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+  id-token: write
+  attestations: write
+jobs:
+  build:
+    runs-on: windows-2025
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: rustup target add x86_64-pc-windows-msvc aarch64-pc-windows-msvc
+      - name: Read the app's version
+        shell: bash
+        run: |
+          version=$(sed -n 's/^version = "\(.*\)"/\1/p' app/Cargo.toml | head -1)
+          echo "VERSION=$version" >> "$GITHUB_ENV"
+      - run: npm ci && npm test
+        working-directory: app/ui
+        shell: bash
+      - name: Build
+        shell: bash
+        working-directory: app
+        run: |
+          mkdir -p ../out
+          for pair in x86_64:x64 aarch64:arm64; do
+            target="${pair%%:*}-pc-windows-msvc"
+            ./ui/node_modules/.bin/tauri build --no-bundle --target "$target"
+            cp "target/$target/release/simple-pods.exe" "../out/Simple-pods-Setup-$VERSION-${pair##*:}.exe"
+          done
+          cp THIRD-PARTY.txt ../out/
+          cd ../out && sha256sum *.exe > SHA256SUMS.txt && cat SHA256SUMS.txt
+      # GitHub offers it for public repositories only.
+      - uses: actions/attest-build-provenance@v2
+        if: ${{ !github.event.repository.private }}
+        with:
+          subject-path: out/*.exe
+      - run: gh release create "v$VERSION" out/* --target "$GITHUB_SHA" --draft --prerelease --title "Simple-pods $VERSION (beta)" --notes "See CHANGELOG.md"
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}

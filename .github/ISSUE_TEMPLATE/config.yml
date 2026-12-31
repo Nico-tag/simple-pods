@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Report without a GitHub account
+    url: https://tally.so/r/zEZLVg
+    about: A private form. In the app, Settings > Report a bug or an idea opens it with your text and part of the log filled in.
+  - name: Security vulnerability
+    url: https://github.com/Nico-tag/simple-pods/security/advisories/new
+    about: Report it privately. Please do not open a public issue.

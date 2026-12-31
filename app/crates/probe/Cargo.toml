@@ -1,0 +1,18 @@
+[package]
+name = "bud-probe"
+description = "Guided device tests. Prints what to do, times what happens, writes one log file."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[[bin]]
+name = "bud-probe"
+path = "src/main.rs"
+
+[dependencies]
+bud-core = { path = "../core" }
+
+[target.'cfg(windows)'.dependencies]
+bud-win = { path = "../win" }
+windows-core.workspace = true

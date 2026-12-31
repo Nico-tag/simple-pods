@@ -1,0 +1,26 @@
+# The page that "Bug or Idea" in the app opens. It fills in the fields by their `id` (src-tauri/src/report.rs).
+# GitHub reads this file only at the top of a repository, on its default branch.
+name: A bug or an idea
+description: The app can fill this in for you, under Settings, Report a bug or an idea.
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What went wrong, or what would you like?
+      description: This page is public. In any language you like.
+    validations:
+      required: true
+  - type: input
+    id: about
+    attributes:
+      label: App, Windows and headphones
+      description: The app fills this in. Otherwise, for example, "Simple-pods 0.7.1, Windows 11, AirPods Pro 3".
+    validations:
+      required: true
+  - type: textarea
+    id: log
+    attributes:
+      label: The file from the app, for a bug
+      description: |
+        Drag "Simple-pods-report.txt" into this field. It is usually in Downloads.
+        It holds what the app did and when, and which programs it paused. Your name, the name of the PC and the name of your AirPods are taken out. Look through it first: everyone can open it here.

@@ -1,0 +1,980 @@
+/* Layout, motion and accessibility. No colours, fonts or radii here: they are in theme/theme.css. */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+:root {
+  /* Springs, written out: 1 - e^(-dwt) (cos + ..), w = 2 pi / response. */
+  /* The iPhone's card, measured: damping 0.9, response 0.41 s. */
+  --rise: 600ms linear(0, 0.058, 0.186, 0.336, 0.48, 0.607, 0.712, 0.795, 0.858, 0.904, 0.938, 0.961, 0.977, 0.987, 0.994, 0.998, 1, 1.001, 1.001, 1.002, 1.001, 1.001, 1.001, 1.001, 1);
+  /* Damping 0.8, response 0.36 s: menus and small things. */
+  --pop: 600ms linear(0, 0.075, 0.237, 0.421, 0.59, 0.73, 0.836, 0.911, 0.96, 0.99, 1.006, 1.013, 1.015, 1.014, 1.012, 1.009, 1.006, 1.004, 1.002, 1.001, 1.001, 1, 1, 1, 1);
+  /* Damping 1, response 0.38 s: pages, never past their place. */
+  --push: 550ms linear(0, 0.065, 0.201, 0.352, 0.492, 0.612, 0.709, 0.784, 0.842, 0.886, 0.918, 0.941, 0.958, 0.97, 0.979, 0.985, 0.99, 0.993, 0.995, 0.997, 0.998, 0.998, 1);
+}
+
+html,
+body {
+  height: 100%;
+  margin: 0;
+  background: transparent;
+  overflow: hidden;
+}
+
+/* The window is larger than the card: room for its shadow on the open sides, and the usual
+   distance to the taskbar and the screen's edge on the others. Its width is in windows.rs. */
+body {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 24px 12px 12px 28px;
+  font: var(--text-body);
+  letter-spacing: var(--track-body);
+  color: var(--ink);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: geometricPrecision;
+  cursor: default;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+#card {
+  position: relative;
+  width: 372px;
+  max-height: 100%;
+  overflow: hidden;
+  background: var(--card);
+  border-radius: var(--radius-card);
+  corner-shape: var(--corner);
+  box-shadow: 0 0 0 1px var(--card-edge), var(--card-shadow);
+  outline: none;
+  visibility: hidden;
+}
+
+/* Both windows open and close with transitions, never with keyframes: one that is stopped halfway
+   goes on from where it is, as on the iPhone. The state without a class is the way in. */
+.shown #card,
+.leaving #card {
+  visibility: visible;
+}
+/* The card comes from behind the taskbar, as the iPhone's comes from below the screen. */
+.popup #card {
+  transform: translateY(calc(100% + 24px));
+  /* The finger moves the card, not the page. */
+  touch-action: none;
+}
+.popup.shown #card {
+  transform: none;
+  transition: transform var(--rise);
+}
+.popup.leaving #card {
+  transition: transform 300ms cubic-bezier(0.45, 0, 0.85, 0.5);
+}
+/* Thrown down by hand: it is already moving, so it does not start slowly. */
+.popup.leaving.thrown #card {
+  transition: transform 220ms cubic-bezier(0.2, 0.6, 0.5, 1);
+}
+.popup.shown.held #card {
+  transition: none;
+}
+/* The small window grows out of the tray icon, as a menu grows out of its button. */
+.flyout #card {
+  transform: scale(0.62);
+  opacity: 0;
+  transform-origin: calc(100% - 40px) calc(100% + 24px);
+}
+.flyout.shown #card {
+  transform: none;
+  opacity: 1;
+  transition: transform var(--pop), opacity 160ms ease-out, height var(--push);
+}
+.flyout.leaving #card {
+  transform: scale(0.8);
+  transition: transform 200ms cubic-bezier(0.4, 0, 1, 1), opacity 200ms cubic-bezier(0.4, 0, 1, 1);
+}
+
+/* The installer stands in the middle of the screen, with its shadow all around. */
+.setup {
+  padding: 24px 28px 28px;
+  justify-content: center;
+}
+.setup.shown #card {
+  animation: arrive var(--pop), appear 200ms ease-out;
+}
+@keyframes arrive {
+  from {
+    transform: scale(0.94);
+  }
+}
+@keyframes appear {
+  from {
+    opacity: 0;
+  }
+}
+.setup .bare .empty {
+  inset: 144px 30px auto;
+}
+.setup .group {
+  background: var(--control);
+}
+.choice {
+  padding: 10px 20px 0;
+  transition: opacity 250ms, visibility 250ms;
+}
+.choice.over {
+  visibility: hidden;
+  opacity: 0;
+}
+
+h1,
+h2,
+p,
+dl,
+dt,
+dd {
+  margin: 0;
+}
+.spoken,
+dt {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* Pages */
+.page {
+  position: relative;
+  width: 100%;
+}
+.home {
+  position: absolute;
+  inset: auto 0 0;
+  transition: transform var(--push), opacity var(--push);
+}
+.settings {
+  position: absolute;
+  inset: auto 0 0;
+  /* The window without its margins: taller than that, and it scrolls. */
+  max-height: calc(100vh - 36px);
+  overflow-y: auto;
+  scrollbar-width: none;
+  background: var(--page);
+  transform: translateX(100%);
+  visibility: hidden;
+  transition: transform var(--push), visibility 0s 550ms;
+}
+.deep .home {
+  transform: translateX(-30%);
+  opacity: 0.4;
+}
+.deep .settings {
+  transform: none;
+  visibility: visible;
+  transition: transform var(--push);
+}
+
+/* Name and state */
+header {
+  position: relative;
+  height: 84px;
+  padding-top: 28px;
+  text-align: center;
+}
+h1 {
+  font: var(--text-name);
+  letter-spacing: var(--track-name);
+}
+header h1 {
+  height: 30px;
+  margin: 0 58px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.status {
+  text-wrap: balance;
+  margin-top: 3px;
+  color: var(--ink-soft);
+}
+
+button,
+select {
+  font: inherit;
+  letter-spacing: inherit;
+  color: inherit;
+}
+.round {
+  position: absolute;
+  top: 25px;
+  right: 25px;
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: var(--control);
+  transition: transform var(--pop), background-color 150ms;
+}
+/* A larger target than the circle one sees. */
+.round::after {
+  content: "";
+  position: absolute;
+  inset: -10px;
+}
+.round svg {
+  width: 14px;
+  height: 14px;
+}
+.round:hover {
+  background: var(--control-hover);
+}
+.round:active {
+  background: var(--control-press);
+  transform: scale(0.9);
+}
+/* A press shows at once and fades when it is let go. */
+.round:active,
+.main:active {
+  transition: transform var(--pop), background-color 0s;
+}
+
+/* The pictures and their rings */
+.hero {
+  position: relative;
+  height: 202px;
+}
+.stage {
+  position: absolute;
+  inset: 0 0 auto;
+  height: 132px;
+}
+.stage canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.flat {
+  position: absolute;
+  inset: 0 0 auto;
+  height: 132px;
+  display: none;
+}
+.flat svg {
+  display: block;
+  height: 100%;
+  margin: auto;
+}
+.one-piece .stage {
+  visibility: hidden;
+}
+.one-piece .flat {
+  display: block;
+}
+.level {
+  position: absolute;
+  top: 144px;
+  translate: -50% 0;
+}
+.level dd {
+  display: grid;
+  grid-template-columns: auto auto;
+  justify-content: center;
+  align-items: center;
+  gap: 8px 5px;
+  font: var(--text-number);
+  letter-spacing: var(--track-number);
+  white-space: nowrap;
+}
+.dial {
+  grid-column: 1 / -1;
+  justify-self: center;
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+}
+.ring {
+  position: absolute;
+  inset: 0;
+  transform: rotate(-90deg);
+}
+.ring circle {
+  fill: none;
+  stroke: var(--ring);
+  stroke-width: 3.3;
+}
+.ring .part {
+  stroke: var(--ring-level);
+  stroke-linecap: round;
+  transition: stroke-dasharray 600ms cubic-bezier(0.3, 0, 0.2, 1);
+}
+.low .ring .part {
+  stroke: var(--ring-low);
+}
+.bolt {
+  width: 10px;
+  height: 14px;
+  color: var(--ring-level);
+  opacity: 0;
+  scale: 0.6;
+  transition: opacity 250ms, scale var(--pop);
+}
+.charging .bolt {
+  opacity: 1;
+  scale: 1;
+}
+.badge {
+  display: grid;
+  place-items: center;
+  translate: 0 -0.5px;
+}
+.badge:empty {
+  display: none;
+}
+.badge:empty + span {
+  grid-column: 1 / -1;
+  justify-self: center;
+}
+.badge.round-mark {
+  width: 13px;
+  height: 13px;
+  border-radius: 50%;
+  background: var(--badge);
+  color: var(--on-badge);
+  font: var(--text-badge);
+  letter-spacing: 0;
+}
+.box {
+  display: block;
+  width: 15px;
+  height: 11px;
+}
+
+/* Nothing to show a battery of: the pictures stay, a sentence takes the rings' place. */
+.empty {
+  display: none;
+}
+.bare .levels {
+  display: none;
+}
+.bare .empty {
+  display: block;
+  position: absolute;
+  inset: 146px 36px auto;
+  text-align: center;
+  text-wrap: balance;
+  color: var(--ink-soft);
+}
+
+/* The app's own sign: at the top of the settings, and beside the name in the installer. */
+.logo {
+  width: 1.15em;
+  height: 1.15em;
+}
+.about {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  /* The sign is lighter than the words: centred by numbers, both together look too far right. */
+  transform: translateX(-8px);
+}
+.about .logo {
+  width: 34px;
+  height: 34px;
+}
+.about strong {
+  display: block;
+  font: var(--text-nav);
+}
+.about small {
+  font: var(--text-small);
+  color: var(--ink-soft);
+}
+/* The same rule as `.about`: about a third of the way to where the name alone would be centred. */
+.setup h1 {
+  transform: translateX(-6px);
+}
+.setup h1 .logo {
+  margin-right: 7px;
+  vertical-align: -0.2em;
+}
+
+/* Nothing paired yet: the steps take the place of the batteries. */
+.guide {
+  display: none;
+  padding: 10px 30px 0;
+  color: var(--ink-soft);
+}
+.guided .guide {
+  display: block;
+}
+.leave {
+  right: auto;
+  left: 25px;
+  z-index: 1;
+}
+.home:not(.guided) .leave {
+  display: none;
+}
+.guided .hero {
+  height: 132px;
+}
+.guided .empty {
+  display: none;
+}
+.guide ol {
+  display: grid;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: step;
+}
+.guide li {
+  position: relative;
+  padding-left: 34px;
+  text-wrap: pretty;
+  counter-increment: step;
+}
+.guide li::before {
+  content: counter(step);
+  position: absolute;
+  left: 0;
+  top: -1px;
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--control);
+  color: var(--ink);
+  font: var(--text-small);
+  font-weight: 600;
+}
+.guide small {
+  display: block;
+  margin-top: 2px;
+  font: var(--text-small);
+}
+.guide > p {
+  margin-top: 14px;
+  font: var(--text-small);
+  text-align: center;
+}
+
+/* The one button */
+.actions {
+  padding: 18px 20px 20px;
+}
+.main {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 44px;
+  padding: 0 16px;
+  border: 0;
+  border-radius: 22px;
+  font: var(--text-button);
+  background: var(--accent);
+  color: var(--on-accent);
+  transition: transform var(--pop), background-color 200ms, color 200ms;
+}
+.main:hover {
+  background: var(--accent-hover);
+}
+.main:active {
+  background: var(--accent-press);
+  transform: scale(0.97);
+}
+.main:not([data-look="strong"]) {
+  background: var(--control);
+  color: var(--ink);
+}
+.main[data-look="quiet"]:hover {
+  background: var(--control-hover);
+}
+.main[data-look="quiet"]:active {
+  background: var(--control-press);
+}
+.main[aria-disabled="true"]:active {
+  transform: none;
+}
+.main > span {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.main svg {
+  width: 20px;
+  height: 20px;
+}
+.spinner {
+  color: var(--ink-soft);
+  animation: turn 800ms steps(8) infinite;
+}
+@keyframes turn {
+  to {
+    transform: rotate(360deg);
+  }
+}
+.check {
+  color: var(--done);
+}
+.check path {
+  stroke-dasharray: 1;
+  animation: draw 420ms 80ms cubic-bezier(0.3, 0, 0.2, 1) backwards;
+}
+@keyframes draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+}
+
+:focus-visible {
+  outline: 2.5px solid var(--focus);
+  outline-offset: 2px;
+}
+#card:focus-visible {
+  outline: none;
+}
+
+/* Settings */
+nav {
+  position: sticky;
+  z-index: 1;
+  top: 0;
+  height: 72px;
+  background: var(--page);
+  padding-top: 24px;
+}
+.lists h1 {
+  margin: 0 0 12px;
+  font: var(--text-small);
+  text-align: center;
+  color: var(--ink-soft);
+}
+nav .round {
+  right: auto;
+  left: 25px;
+  background: var(--cell);
+}
+.lists {
+  padding: 8px 16px 18px;
+}
+.group {
+  overflow: hidden;
+  border-radius: var(--radius-group);
+  background: var(--cell);
+}
+.group[hidden],
+.row[hidden],
+.row[hidden] + .row::before {
+  display: none;
+}
+.group + .group {
+  margin-top: 18px;
+}
+.group[hidden] + .group {
+  margin-top: 0;
+}
+.worn + .group {
+  margin-top: 18px;
+}
+.settings h2 {
+  margin: 16px 16px 6px;
+  font: var(--text-small);
+  color: var(--ink-soft);
+}
+.row {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  min-height: 44px;
+  padding: 0 16px;
+}
+.row > span {
+  flex: 1;
+  min-width: 0;
+}
+/* A name with a line about it. */
+.row:has(small) {
+  padding-block: 9px;
+}
+.row small {
+  display: block;
+  margin-top: 2px;
+  font: var(--text-small);
+  color: var(--ink-soft);
+}
+.row + .row::before {
+  content: "";
+  position: absolute;
+  inset: 0 16px auto;
+  border-top: 1px solid var(--divider);
+}
+.row:has(input:disabled) {
+  color: var(--ink-soft);
+}
+.row input {
+  appearance: none;
+  position: relative;
+  flex: none;
+  width: 54px;
+  height: 25px;
+  margin: 0;
+  border-radius: 13px;
+  background: var(--switch-off);
+  box-shadow: inset 0 0 0 1px var(--switch-edge);
+  transition: background-color 220ms, box-shadow 220ms;
+}
+.row input::before {
+  content: "";
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 33px;
+  height: 21px;
+  border-radius: 11px;
+  background: var(--switch-knob);
+  box-shadow: var(--knob-shadow);
+  transition: transform var(--pop);
+}
+.row input:checked {
+  background: var(--switch-on);
+  box-shadow: none;
+}
+.row input:checked::before {
+  transform: translateX(17px);
+}
+.row input:active:not(:disabled)::before {
+  scale: 1.06;
+}
+.row input:disabled {
+  opacity: 0.45;
+}
+/* A number of minutes between fewer and more. */
+.row > label {
+  flex: 1;
+}
+.row > .count {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--ink-soft);
+}
+.count button {
+  width: 32px;
+  height: 28px;
+  padding: 0;
+  border: 0;
+  border-radius: 8px;
+  font: inherit;
+  color: var(--ink);
+  background: var(--control);
+}
+.row .count input {
+  width: 34px;
+  height: 28px;
+  padding: 0;
+  border: 0;
+  border-radius: 6px;
+  font: inherit;
+  text-align: right;
+  color: var(--ink);
+  background: transparent;
+  box-shadow: none;
+  user-select: text;
+  -webkit-user-select: text;
+}
+.count input + button,
+.count input {
+  margin-inline-start: 2px;
+}
+.row .count input::before {
+  content: none;
+}
+/* Light, Dark, System. */
+.choices {
+  display: flex;
+  flex: none;
+  padding: 2px;
+  border-radius: 10px;
+  background: var(--control);
+}
+.choices label {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-height: 28px;
+  padding: 0 11px;
+  border-radius: 8px;
+  font: var(--text-small);
+}
+.choices input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border-radius: 8px;
+  background: transparent;
+  box-shadow: none;
+}
+.choices input::before {
+  content: none;
+}
+.choices input:checked {
+  background: var(--segment);
+  box-shadow: var(--knob-shadow);
+}
+.choices span {
+  position: relative;
+  pointer-events: none;
+}
+.row select,
+.row ::picker(select) {
+  appearance: base-select;
+}
+.row select {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 4px;
+  max-width: 190px;
+  min-height: 32px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--ink-soft);
+}
+.row select::picker-icon {
+  content: "";
+  flex: none;
+  width: 9px;
+  height: 14px;
+  background: currentColor;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 9 14' fill='none' stroke='%23000' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M1.5 5l3-3 3 3M1.5 9l3 3 3-3'/%3E%3C/svg%3E");
+}
+/* The list opens as a menu over the page. */
+.row ::picker(select) {
+  margin: 4px 0;
+  padding: 5px;
+  border: 0;
+  border-radius: var(--radius-group);
+  background: var(--cell);
+  box-shadow: 0 0 0 1px var(--card-edge), var(--card-shadow);
+}
+.row option {
+  min-height: 38px;
+  padding: 0 14px 0 8px;
+  /* Same centre as the menu around it. */
+  border-radius: calc(var(--radius-group) - 5px);
+  color: var(--ink);
+}
+.row option:hover,
+.row option:focus {
+  outline: none;
+  background: var(--cell-press);
+}
+.quit {
+  justify-content: center;
+  border: 0;
+  background: transparent;
+  color: var(--ink-danger);
+}
+.quit:hover,
+.quit:active {
+  background: var(--cell-press);
+}
+.group:has(:focus-visible) {
+  overflow: visible;
+}
+.row:focus-visible,
+.row :focus-visible {
+  outline-offset: 1px;
+}
+.quit:focus-visible {
+  border-radius: inherit;
+  outline-offset: -3px;
+}
+.note {
+  margin-top: 12px;
+  font: var(--text-small);
+  color: var(--ink-soft);
+  text-align: center;
+}
+
+/* A row that opens something. */
+.link {
+  border: 0;
+  background: transparent;
+  color: var(--link);
+  text-align: start;
+}
+.link:hover,
+.link:active,
+.look:hover {
+  background: var(--cell-press);
+}
+
+/* A bug report */
+.report {
+  padding: 24px 28px 28px;
+  justify-content: center;
+}
+.report.shown #card {
+  animation: arrive var(--pop), appear 200ms ease-out;
+}
+.report header {
+  height: auto;
+  padding-bottom: 22px;
+}
+.report .status {
+  margin-inline: 24px;
+}
+.fields {
+  padding: 0 16px;
+  transition: opacity 250ms;
+}
+.fields.over {
+  opacity: 0.4;
+  pointer-events: none;
+}
+.fields .group {
+  background: var(--control);
+}
+.fields .group + .group {
+  margin-top: 10px;
+}
+.fields textarea {
+  display: block;
+  width: 100%;
+  margin: 0;
+  padding: 12px 16px;
+  border: 0;
+  outline: none;
+  background: transparent;
+  color: var(--ink);
+  font: inherit;
+  letter-spacing: inherit;
+  user-select: text;
+  -webkit-user-select: text;
+  height: 168px;
+  resize: none;
+}
+.fields ::placeholder {
+  color: var(--ink-soft);
+}
+/* The field itself has the ring: its group cuts off what is outside. */
+.fields .group:has(textarea:focus-visible) {
+  outline: 2px solid var(--focus);
+}
+.look {
+  border: 0;
+  background: transparent;
+  text-align: start;
+}
+.look .down {
+  flex: none;
+  width: 14px;
+  height: 14px;
+  color: var(--ink-soft);
+  transition: transform var(--pop);
+}
+.look[aria-expanded="true"] .down {
+  transform: rotate(180deg);
+}
+.fields pre {
+  height: 132px;
+  margin: 0;
+  padding: 0 16px 12px;
+  overflow: auto;
+  font: 11px/15px Consolas, "Cascadia Mono", monospace;
+  letter-spacing: 0;
+  color: var(--ink-soft);
+  user-select: text;
+  -webkit-user-select: text;
+}
+
+/* No movement: things only fade. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 1ms !important;
+  }
+  .popup #card,
+  .flyout #card {
+    transform: none;
+    opacity: 0;
+  }
+  .popup.shown #card,
+  .flyout.shown #card {
+    opacity: 1;
+    transition: opacity 200ms ease-out !important;
+  }
+  .popup.leaving #card,
+  .flyout.leaving #card {
+    transition: opacity 180ms ease-in !important;
+  }
+  .setup.shown #card,
+  .report.shown #card {
+    animation: appear 200ms ease-out;
+  }
+  .check path {
+    animation: none;
+  }
+}
+
+/* Windows contrast themes: the system picks the colours, so shapes must carry the meaning. */
+@media (forced-colors: active) {
+  #card,
+  .group,
+  .main,
+  .round {
+    border: 1px solid CanvasText;
+  }
+  .ring circle {
+    stroke: GrayText;
+    stroke-width: 1;
+  }
+  .ring .part {
+    stroke: CanvasText;
+    stroke-width: 3.3;
+  }
+  .bolt,
+  .check,
+  .spinner {
+    color: CanvasText;
+  }
+  .row input {
+    border: 1px solid ButtonText;
+    background: ButtonFace;
+  }
+  .row input::before {
+    background: ButtonText;
+    forced-color-adjust: none;
+  }
+  .row input:checked {
+    background: Highlight;
+    forced-color-adjust: none;
+  }
+  .row input:checked::before {
+    background: HighlightText;
+  }
+  .choices input:checked + span {
+    color: HighlightText;
+    forced-color-adjust: none;
+  }
+}

@@ -1,0 +1,25 @@
+<!doctype html>
+<meta charset="utf-8" />
+<title>Art bench: ?turn=30&lid=0&tilt=0&bg=white&unit=100</title>
+<style>body{margin:0;background:var(--bg,#fff)}canvas{display:block}</style>
+<script type="module">
+  import { createStage } from "/src/art/gl.ts";
+  const q = new URLSearchParams(location.search);
+  const v = (k, d) => Number(q.get(k) ?? d);
+  document.body.style.background = q.get("bg") ?? "#fff";
+  const s = await createStage("Inter, sans-serif", q.get("shape") ?? "pro");
+  document.body.append(s.canvas);
+  // Same frame as the crops of the recording: 940 x 390, 100 px per unit.
+  const [w, h, unit] = [v("w", 940), v("h", 390), v("unit", 100)];
+  s.canvas.style.cssText = `width:${w}px;height:${h}px`;
+  s.resize(w, h, devicePixelRatio);
+  const pose = (turn, lid) => ({
+    turn: (turn * Math.PI) / 180, tilt: (v("tilt", 0) * Math.PI) / 180, lid,
+    pair: { x: v("px", 203.4), y: v("py", 305.3), gap: v("gap", 185.2), size: unit, left: v("left", 1), right: v("right", 1) },
+    case: { x: v("cx", 690.6), y: v("cy", 187.3), size: unit, alpha: 1 },
+    led: { color: [0.02, 0.98, 0.58], glow: 1 },
+  });
+  window.show = (turn, lid = 0) => s.draw(pose(turn, lid));
+  window.show(v("turn", 0), v("lid", 0));
+  document.title = "ready";
+</script>

@@ -1,0 +1,7 @@
+{
+  "$schema": "../gen/schemas/desktop-schema.json",
+  "identifier": "setup",
+  "description": "The installer's window and the bug report can be moved by their header.",
+  "windows": ["setup", "report"],
+  "permissions": ["core:window:allow-start-dragging"]
+}
